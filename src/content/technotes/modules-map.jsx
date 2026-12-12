@@ -16,10 +16,11 @@ export const meta = {
 const MODULES = [
     'crm', 'invoicing', 'accounting', 'tax_copilot', 'bank_transactions', 'timesheets', 'kanban', 'chat',
     'notifications', 'ecommerce', 'delivery', 'reviews', 'shop', 'billing', 'hospital', 'field_service',
-    'academy', 'cms', 'forms', 'ats', 'themes', 'vault', 'services', 'menu',
+    'academy', 'cms', 'forms', 'ats', 'housing', 'themes', 'vault', 'services', 'menu',
 ];
 const PRESETS = {
-    all: MODULES,
+    // housing is the one module not in all: social housing runs only as its own deployment.
+    all: MODULES.filter((m) => m !== 'housing'),
     business: ['crm', 'timesheets', 'invoicing', 'accounting', 'kanban', 'notifications', 'menu', 'forms', 'themes'],
     property: ['crm', 'kanban', 'invoicing', 'notifications', 'menu', 'forms', 'themes'],
     collaboration: ['chat', 'kanban', 'notifications', 'menu', 'vault', 'services', 'forms', 'themes'],
@@ -35,6 +36,7 @@ const PRESETS = {
     services: ['services'],
     forms: ['forms'],
     ats: ['ats'],
+    social_housing: ['housing', 'notifications', 'menu', 'themes'],
 };
 
 function PipelineDiagram() {
@@ -74,7 +76,7 @@ function CoverageMatrix() {
                 const on = new Set(PRESETS[p]);
                 return (
                     <g key={p}>
-                        {i % 2 === 0 ? <rect x="8" y={y - 12} width="900" height={rowH} className="dg-box--muted" style={{ stroke: 'none' }} /> : null}
+                        {i % 2 === 0 ? <rect x="8" y={y - 12} width="930" height={rowH} className="dg-box--muted" style={{ stroke: 'none' }} /> : null}
                         <text x="14" y={y + 4} className="dg-text dg-strong">{p}</text>
                         {MODULES.map((m, j) => (on.has(m)
                             ? <circle key={m} cx={x0 + j * step} cy={y} r="7" className="dg-step" />
@@ -136,6 +138,7 @@ export default function Body() {
                     ['CMS (cms)', 'Website pages and blog: posts, categories, tags, media', <code key="15">/api/v2/cms/posts</code>],
                     ['Forms (forms)', 'Form builder, public forms, responses', <code key="16">/api/v2/forms</code>],
                     ['Hiring (ats)', 'Jobs, candidates, AI first-round interviews', <code key="17">/api/v2/ats/…</code>],
+                    ['Social housing (housing)', 'Homes, tenancies, rent, repairs, safety checks, contact centre, governance; own deployment only', <code key="22">/api/v2/housing/…</code>],
                     ['Themes (themes)', 'Multi-tenant theming', <code key="18">/api/v2/themes/…</code>],
                     ['Vault (vault)', 'Secret vault', <code key="19">/api/v2/vault</code>],
                     ['Services (services)', 'GitHub workflow integration', <code key="20">/api/v2/namespace/services/…</code>],

@@ -68,6 +68,7 @@ export const FEATURE_GROUPS = [
             { name: 'Reviews', flag: 'reviews', text: 'Product and store reviews.' },
             { name: 'AI hardware shop', flag: 'shop', text: 'Configurable catalogue, quotes, carts, Stripe checkout and RAG-backed chat.' },
             { name: 'Billing and entitlements', flag: 'billing', text: 'Apps, plans, subscriptions, entitlements and signed licences.' },
+            { name: 'Social housing (Major Housing AI)', flag: 'housing', text: 'A social landlord\u2019s homes, tenancies, rent and Universal Credit schedules, repairs, safety checks, contact centre and governance, with AI per area. Twelve staff roles, each with its own menu and start page; leaders get a Business Health page with an AI briefing, the compliance officer gets reports with CSV, PDF and a board pack. Its own deployment only (preset social_housing).' },
             { name: 'Hospital and care', flag: 'hospital', text: 'Hospitals, wards, patients, care plans, medications, care logs and access controls.' },
             { name: 'Field service', flag: 'field_service', text: 'Service requests, jobs, site visits, assets, parts, contracts and reports.' },
             { name: 'Academy (LMS)', flag: 'academy', text: 'Courses and lessons with rich content, instructors and paid enrolment.' },
@@ -93,7 +94,7 @@ export const FEATURE_GROUPS = [
 // PROJECT_CODE presets and the modules each loads (from ProjectConfig.PROJECT_FEATURES;
 // core, menu and themes are left out where present). Codes combine with commas.
 export const PRESETS = [
-    { code: 'all', modules: ['every module'] },
+    { code: 'all', modules: ['every module except housing'] },
     { code: 'core_only', modules: ['sign-in, workspaces and roles only'] },
     { code: 'business', modules: ['crm', 'timesheets', 'invoicing', 'accounting', 'kanban', 'notifications', 'forms'] },
     { code: 'tax_copilot', modules: ['tax_copilot', 'notifications'] },
@@ -109,4 +110,5 @@ export const PRESETS = [
     { code: 'services', modules: ['services'] },
     { code: 'forms', modules: ['forms'] },
     { code: 'ats', modules: ['ats'] },
+    { code: 'social_housing', modules: ['housing', 'notifications'] },
 ];
