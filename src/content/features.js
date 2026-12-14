@@ -52,7 +52,8 @@ export const FEATURE_GROUPS = [
         title: 'Business modules',
         blurb: 'Switch on the ones a product needs.',
         items: [
-            { name: 'CRM', flag: 'crm', text: 'Accounts, contacts, deals, pipelines, activities and public lead capture.' },
+            { name: 'CRM', flag: 'crm', text: 'Accounts, contacts, deals, pipelines, activities and public lead capture. Each new lead gets an AI analysis: a rating out of 10, what they want, the next step, and an estimated value built from the prices of the items they ask for (the customer\u2019s quote, the shop\u2019s own prices or a web search; never the AI\u2019s guess at a price). The analysis is kept as a PDF report, and a website lead\u2019s new-lead email has it attached.' },
+            { name: 'Smart Inbox', flag: 'crm', text: 'The business\u2019s Gmail, Microsoft 365 or IMAP mail inside OpsAPI, sorted by rules first and AI second, with replies sent from the same mailbox. Every new enquiry becomes a lead with its AI analysis, in every mode; a person can switch that off. Senders the mail server didn\u2019t vouch for are never trusted as someone you know, and nothing is sent without a person except an earned, fixed acknowledgement.' },
             { name: 'Invoicing', flag: 'invoicing', text: 'Invoices, PDFs, payments and templates.' },
             { name: 'Accounting', flag: 'accounting', text: 'Bookkeeping, VAT returns and trial balance, with AI-assisted categorisation.' },
             { name: 'UK tax filing (HMRC MTD)', flag: 'tax_copilot', text: 'Bank statement extraction, AI classification and Making Tax Digital submission with anti-fraud headers.' },
