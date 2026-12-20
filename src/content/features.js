@@ -74,7 +74,7 @@ export const FEATURE_GROUPS = [
             { name: 'Field service', flag: 'field_service', text: 'Service requests, jobs, site visits, assets, parts, contracts and reports.' },
             { name: 'Academy (LMS)', flag: 'academy', text: 'Courses and lessons with rich content, instructors and paid enrolment.' },
             { name: 'CMS', flag: 'cms', text: 'Website pages and blog posts with media, taxonomy and rebuild webhooks.' },
-            { name: 'Forms', flag: 'forms', text: 'Public forms, responses and records created from them.' },
+            { name: 'Forms', flag: 'forms', text: 'Public forms, responses and records created from them. Workspaces that sell through the AI hardware shop also get templates for the export-control forms that data-centre GPUs need: KYC, end-use and headquarters certifications and the US BIS-711 statement, each findable by its code.' },
             { name: 'Hiring (ATS)', flag: 'ats', text: 'Jobs, candidates and AI first-round interviews.' },
         ],
     },
