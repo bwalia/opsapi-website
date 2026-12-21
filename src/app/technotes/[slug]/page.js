@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { TECHNOTES, getTechnote } from '@/content/technotes';
 import ArticleLayout from '@/components/ArticleLayout';
+import { TECHNOTES_COLLECTION } from '@/content/collections';
 
 export const dynamicParams = false;
 
@@ -18,10 +19,5 @@ export default async function TechnotePage({ params }) {
     const { slug } = await params;
     const t = getTechnote(slug);
     if (!t) notFound();
-    const Body = t.Body;
-    return (
-        <ArticleLayout kind="Technotes" kindHref="/technotes/" item={t}>
-            <Body />
-        </ArticleLayout>
-    );
+    return <ArticleLayout collection={TECHNOTES_COLLECTION} item={t} />;
 }

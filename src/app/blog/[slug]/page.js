@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { POSTS, getPost } from '@/content/blog';
 import ArticleLayout from '@/components/ArticleLayout';
+import { BLOG } from '@/content/collections';
 
 export const dynamicParams = false;
 
@@ -26,10 +27,5 @@ export default async function BlogPostPage({ params }) {
     const { slug } = await params;
     const t = getPost(slug);
     if (!t) notFound();
-    const Body = t.Body;
-    return (
-        <ArticleLayout kind="Blog" kindHref="/blog/" item={t}>
-            <Body />
-        </ArticleLayout>
-    );
+    return <ArticleLayout collection={BLOG} item={t} />;
 }
